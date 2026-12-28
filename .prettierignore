@@ -1,0 +1,8 @@
+node_modules
+.next
+data
+backups
+drizzle
+package-lock.json
+*.css
+README.md
