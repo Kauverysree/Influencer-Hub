@@ -1,0 +1,62 @@
+# For the developer who puts the app online: fill in .env first, then run "docker compose up -d --build".
+# One small server is enough to start. When it gets busy: docker compose up -d --scale app=2
+x-logs: &logs { driver: json-file, options: { max-size: 10m, max-file: "5" } }
+
+services:
+  web:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment: { SITE_ADDRESS: "${APP_URL:?set APP_URL in .env}" }
+    volumes: ["./deploy/Caddyfile:/etc/caddy/Caddyfile:ro", "certificates:/data"]
+    depends_on:
+      app: { condition: service_healthy }
+    logging: *logs
+
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://hub:${DB_PASSWORD:?set DB_PASSWORD in .env}@db:5432/hub
+      DATABASE_POOL: ${DATABASE_POOL:-10}
+      REDIS_URL: redis://redis:6379
+      APP_URL: ${APP_URL:?set APP_URL in .env}
+      AUTH_SECRET: ${AUTH_SECRET:?set AUTH_SECRET in .env}
+      SETUP_CODE: ${SETUP_CODE:?set SETUP_CODE in .env}
+    volumes: ["files:/data"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    healthcheck: { test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"], interval: 15s, timeout: 5s, retries: 4, start_period: 30s }
+    stop_grace_period: 30s
+    mem_limit: 1g
+    logging: *logs
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment: { POSTGRES_USER: hub, POSTGRES_PASSWORD: "${DB_PASSWORD}", POSTGRES_DB: hub }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U hub"], interval: 5s, retries: 20 }
+    logging: *logs
+
+  # Shared memory for all copies of the app. Nothing in it has to survive, so nothing is saved to disk.
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "volatile-lru"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 10 }
+    logging: *logs
+
+  # A copy of the database and the photos every night, kept for 14 days. Copy the "backups" folder to another place as well.
+  backup:
+    image: postgres:16
+    restart: unless-stopped
+    environment: { DATABASE_URL: "postgres://hub:${DB_PASSWORD}@db:5432/hub", DATA_DIR: /data, BACKUP_DIR: /backups, KEEP_DAYS: "${KEEP_DAYS:-14}" }
+    volumes: ["files:/data", "./backups:/backups", "./deploy:/deploy:ro"]
+    entrypoint: ["/bin/sh", "-c", "while true; do sh /deploy/backup.sh || echo 'BACKUP FAILED'; sleep 86400; done"]
+    depends_on:
+      db: { condition: service_healthy }
+    logging: *logs
+
+volumes: { files: {}, db: {}, certificates: {} }

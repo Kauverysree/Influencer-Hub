@@ -1,0 +1,14 @@
+# The web server in front of the app. It gets the HTTPS certificate by itself and shares visitors between all copies of the app.
+# Caddy writes the visitor's real address into X-Forwarded-For and drops one the visitor made up, which the sign-in limits need.
+{$SITE_ADDRESS} {
+	encode zstd gzip
+	reverse_proxy {
+		dynamic a app 3000 {
+			refresh 10s
+		}
+		lb_policy least_conn
+		# a copy that is restarting is skipped, and the visitor waits a moment instead of seeing an error
+		lb_try_duration 10s
+		fail_duration 10s
+	}
+}

@@ -1,0 +1,39 @@
+/* Soft light: buttons sweep from the full colour to a pale one, white panels glow in one corner, and shadows are wide and
+   tinted. Headings are set in the serif, with a few words in coloured italics. Loaded after depth.css. */
+[data-look="mint"] .w-site { --c1: #55c98d; --c2: #b2efcb; --on: #14281d; --em: #23905a; --d1: #ffc9b0; --d2: #ffe9de; }
+[data-look="peach"] .w-site { --c1: #ff9068; --c2: #ffcdb6; --on: #3a1d10; --em: #d4582c; --d1: #bfe9cf; --d2: #e6f8ed; }
+[data-look="pink"] .w-site { --c1: #fb86ae; --c2: #ffcfdf; --on: #3d1526; --em: #cc3f75; --d1: #c4ead0; --d2: #e8f8ed; }
+[data-look="blue"] .w-site { --c1: #79b9f8; --c2: #cbe5ff; --on: #10283f; --em: #2b7bc6; --d1: #c3e0fb; --d2: #e8f4ff; }
+.w-site, [data-look="lilac"] .w-site { --c1: #7d5cb4; --c2: #c8b2ee; --on: #fff; --em: #7f5fb6; --d1: #efcbe1; --d2: #fbeaf4; }
+.w-site {
+  --shade: color-mix(in srgb, var(--c1) 34%, #35303c); --sweep: linear-gradient(100deg, var(--c1), color-mix(in srgb, var(--c1) 80%, var(--c2)) 62%, var(--c2) 112%); --sweep2: linear-gradient(100deg, var(--d1), var(--d2) 105%); --hair: inset 0 0 0 1px rgb(255 255 255 / 0.55);
+  --up1: 0 0 0 1px color-mix(in srgb, var(--shade) 7%, transparent), 0 1px 2px color-mix(in srgb, var(--shade) 16%, transparent), 0 6px 14px -6px color-mix(in srgb, var(--shade) 22%, transparent);
+  --up2: 0 0 0 1px color-mix(in srgb, var(--shade) 5%, transparent), 0 2px 4px color-mix(in srgb, var(--shade) 8%, transparent), 0 14px 28px -12px color-mix(in srgb, var(--shade) 26%, transparent), 0 34px 52px -26px color-mix(in srgb, var(--shade) 46%, transparent);
+  --lift: var(--up2); --face: linear-gradient(#fff 35%, color-mix(in srgb, var(--fog) 55%, #fff));
+  --glow: radial-gradient(56% 74% at 20% 0%, var(--sky), transparent 72%), radial-gradient(46% 62% at 100% 100%, var(--fog), transparent 75%), #fff; --glow2: radial-gradient(56% 74% at 20% 0%, color-mix(in srgb, var(--d1) 58%, #fff), transparent 72%), radial-gradient(46% 62% at 100% 100%, var(--d2), transparent 75%), #fff;
+}
+
+/* words */
+.w-h1, .w-h2, .w-h1.w-creator, .w-h2.w-creator, .s-hero h1, .s-hero h1 :is(.w-brand, .w-creator), .w-kinds dt, .w-why h3, .w-why h3.w-creator { font-family: var(--serif); font-weight: 640; font-stretch: 100%; letter-spacing: -0.035em; } .w-h1, .w-h1.w-creator { font-size: clamp(2.75rem, 6vw, 5.75rem); line-height: 1.02; } .w-h2, .w-h2.w-creator { font-size: clamp(2.125rem, 4vw, 3.5rem); line-height: 1.08; }
+.w-h3, .w-h3.w-creator, .w-gets dt { font-family: var(--serif); font-weight: 620; letter-spacing: -0.025em; } .s-hero h1 { font-size: clamp(3rem, 7vw, 6.625rem); line-height: 1; } .s-hero h1 .w-creator { font-size: 1em; } .s-hero h1 [data-panel] { max-width: 9.6em; margin-inline: auto; } .s-hero h1 [data-panel="influencer"] { max-width: 11.5em; }
+.w-site :is(h1, h2, h3, .w-h3) em { font-family: var(--serif); font-style: italic; font-weight: 620; color: var(--em); letter-spacing: -0.03em; padding-right: 0.04em; }
+
+/* buttons */
+.w-btn, .w-site .btn-main, .s-press, .w-chero .w-btn-creator, .w-why-creator .w-btn, .w-chero .w-btn-creator:hover, .w-why-creator .w-btn:hover { background: var(--sweep); color: var(--on); box-shadow: var(--hair), 0 1px 2px color-mix(in srgb, var(--shade) 22%, transparent), 0 12px 26px -8px color-mix(in srgb, var(--c1) 62%, transparent); font-weight: 600; }
+.w-btn:hover, .w-site .btn-main:hover { filter: brightness(1.04); box-shadow: var(--hair), 0 2px 3px color-mix(in srgb, var(--shade) 20%, transparent), 0 18px 32px -10px color-mix(in srgb, var(--c1) 70%, transparent); } .w-btn:active, .w-site .btn-main:active { box-shadow: var(--hair), 0 1px 2px color-mix(in srgb, var(--shade) 30%, transparent), 0 4px 10px -4px color-mix(in srgb, var(--c1) 60%, transparent); }
+.w-btn-creator, .w-btn-creator:hover { background: var(--sweep2); color: var(--ink); box-shadow: var(--hair), 0 1px 2px color-mix(in srgb, var(--shade) 18%, transparent), 0 12px 26px -10px color-mix(in srgb, var(--d1) 82%, var(--shade)); }
+.w-btn-line, .w-btn-line:hover, .s-go .w-btn-line, .s-go .w-btn-line:hover, .w-why-brand .w-btn, .w-why-brand .w-btn:hover, .s-press-line { background: linear-gradient(#fff 45%, color-mix(in srgb, var(--fog) 70%, #fff)); color: var(--ink); box-shadow: 0 0 0 1px color-mix(in srgb, var(--shade) 10%, transparent), 0 2px 2px color-mix(in srgb, var(--shade) 24%, transparent), 0 8px 16px -8px color-mix(in srgb, var(--shade) 26%, transparent); }
+.s-hero .s-tabs { background: #fff; box-shadow: var(--up1); } .s-hero .s-tabs [aria-pressed="true"], .s-hero .s-tabs [aria-pressed="true"]:hover, .w-cats [aria-current], .w-cats [aria-current]:hover, .s-yes, .s-say-us, .w-lane-11, .w-site .w-sheet .grid button[aria-pressed="true"] { background: var(--sweep); color: var(--on); box-shadow: var(--hair), 0 6px 14px -6px color-mix(in srgb, var(--c1) 60%, transparent); }
+@media (max-width: 999px) { .s-inside .s-tabs [aria-pressed="true"] { background: var(--sweep); color: var(--on); } } @media (min-width: 1000px) { .s-inside .s-tabs button { font-family: var(--serif); font-weight: 640; } .s-inside .s-tabs [aria-pressed="true"] { box-shadow: inset 0.3rem 0 0 -0.02rem var(--c1); } }
+.w-path[aria-pressed="true"] { background: var(--sweep); color: var(--on); } .w-path[aria-pressed="true"] em { color: inherit; } .w-path-influencer[aria-pressed="true"] { background: var(--sweep2); color: var(--ink); } .w-path-influencer[aria-pressed="true"] em { color: var(--em); }
+
+/* panels: white, with light falling in from one corner */
+.w-night, .w-close, .w-night-page, .w-one-brand, .w-why-brand, .s-stage { background: var(--glow); } .w-sand, .w-chero, .w-one-creator, .w-why-creator { background: var(--glow2); } .s-stage { box-shadow: var(--up2); } :is(.w-night, .w-night-page) .w-tone-0 { --tone: color-mix(in srgb, var(--cobalt) 46%, #fff); }
+.w-sheet { box-shadow: var(--up2); } .w-path:not([aria-pressed="true"]) { background: rgb(255 255 255 / 0.85); }
+@media (min-width: 900px) { .w-lane-12 { background: linear-gradient(90deg, var(--c1), color-mix(in srgb, var(--c1) 70%, var(--c2)) 50%, var(--d1) 50%, var(--d2)); color: var(--on); } } @media (max-width: 899px) { .w-lane-12 { background: var(--sweep); color: var(--on); } } .w-lane-22 { background: var(--sweep2); } .w-lane-00 { background: linear-gradient(100deg, var(--sky), #fff); }
+
+/* photos, notes and chips */
+.w-shot { border-width: clamp(4px, 0.42vw, 6px); } .w-tone-0 { --tone: color-mix(in srgb, var(--cobalt) 60%, #fff); } .w-tone-1 { --tone: color-mix(in srgb, var(--d1) 80%, #fff); }
+.s-tile { background: var(--sweep); color: var(--on) !important; box-shadow: var(--hair), 0 7px 14px -6px color-mix(in srgb, var(--c1) 65%, transparent); } .s-note-b .s-tile { background: var(--sweep2); color: var(--ink) !important; } .s-chip { font-weight: 620; }
+.s-logo { color: var(--on); background: var(--sweep); } li:nth-child(3n + 2) .s-logo { background: var(--sweep2); color: var(--ink); } li:nth-child(3n) .s-logo { background: #fff; color: var(--em); }
+.s-stage .s-peek > div::before { background: linear-gradient(var(--d1) 45%, #fff 45%); } .s-stage .s-peek > div::after { background: linear-gradient(var(--c2) 45%, #fff 45%); }
