@@ -6,6 +6,13 @@ import { PREFIX, viaRedis } from "./redis";
 /** The app is online when it has a web address of its own. Then the stricter rules apply. */
 export const online = () => !!process.env.APP_URL;
 
+/** For testing only: emails listed in SKIP_PHONE_CODE need no phone code online, so their password alone opens the office. */
+export const skipsPhoneCode = (email: string) =>
+  (process.env.SKIP_PHONE_CODE ?? "")
+    .split(",")
+    .map((x) => x.trim().toLowerCase())
+    .includes(email.toLowerCase());
+
 /**
  * The visitor's address. The web server in front of the app writes the last entry of this list.
  * Everything before it comes from the visitor and may be made up, so it is never used.
