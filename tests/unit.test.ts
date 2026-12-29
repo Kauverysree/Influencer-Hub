@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { billable, dealTotals, splitLine } from "../src/lib/money";
 import { parseFields } from "../src/lib/fields";
 import { deviceNote, knownDevice } from "../src/lib/device";
-import { addDays, day, dayOf, fullLogin, monthName, rupees, whatsappLink } from "../src/lib/format";
+import { addDays, day, dayOf, monthName, rupees, whatsappLink } from "../src/lib/format";
 import { entryId } from "../src/lib/guards";
 import { describe } from "../src/lib/logger";
 import { inkOf, readable } from "../src/lib/colors";
@@ -216,9 +216,4 @@ test("days and amounts look the same as before", () => {
   assert.equal(monthName("2026-09"), "Sep 26");
   /* late in the evening in London it is already tomorrow in India */
   assert.equal(dayOf(new Date("2026-12-27T20:00:00Z")), "2026-12-28");
-});
-test("sign-in name: a short name is a test login, an email stays as typed", () => {
-  assert.equal(fullLogin(" brand "), "brand@hub.test");
-  assert.equal(fullLogin(" me@shop.in "), "me@shop.in");
-  assert.equal(fullLogin("  "), "");
 });

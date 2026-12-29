@@ -10,7 +10,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!p) notFound();
   return (
     <article className="mx-auto max-w-[46rem] px-4 pt-8 md:px-8 md:pt-12">
-      <h1 className="display mb-6 text-[clamp(1.875rem,4vw,2.75rem)]">{p.title}</h1>
+      <h1 className="display mb-6 text-[calc(var(--heading-size)*clamp(1.875rem,4vw,2.75rem))]">{p.title}</h1>
       <div className="text-[1rem]">
         <Prose text={p.body} />
       </div>

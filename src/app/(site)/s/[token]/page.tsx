@@ -61,7 +61,7 @@ export default async function Page({
       .where(eq(t.shortlists.id, l.id));
   return (
     <div className="mx-auto max-w-[78rem] px-4 pt-8 md:px-8 md:pt-12">
-      <h1 className="display text-[clamp(1.875rem,4vw,2.75rem)]">{l.title}</h1>
+      <h1 className="display text-[calc(var(--heading-size)*clamp(1.875rem,4vw,2.75rem))]">{l.title}</h1>
       {l.message && <p className="mt-3 max-w-2xl whitespace-pre-line text-[1.0625rem]">{l.message}</p>}
       <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
         {people.map((p, i) => (

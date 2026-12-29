@@ -32,7 +32,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ w
   const preset = [...people, ...extra.filter((e) => !people.some((p) => p.id === e.id))].map((p) => ({ id: p.id, name: p.name }));
   return (
     <div className="mx-auto max-w-2xl px-4 pt-8 md:pt-12">
-      <h1 className="display text-[clamp(1.875rem,4vw,2.75rem)]">Send a request</h1>
+      <h1 className="display text-[calc(var(--heading-size)*clamp(1.875rem,4vw,2.75rem))]">Send a request</h1>
       <p className="mb-6 mt-2 text-soft">Tell us what you need. There is no charge for asking.</p>
       <div className="panel p-5 md:p-7">
         <RequestForm

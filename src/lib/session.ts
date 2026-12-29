@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { db, ensureReady, schema } from "@/db";
 import { auth } from "./auth";
-import { online, skipsPhoneCode } from "./limits";
+import { online } from "./limits";
 import { getSettings, type AppSettings } from "./settings";
 
 export type Me = {
@@ -39,8 +39,8 @@ export const getMe = cache(async (): Promise<Me | null> => {
   const portal = r.portal as Me["portal"];
   if (portal === "influencer" && (!u.influencerId || !(await getSettings()).modules.influencerLogin)) return null;
   if (portal === "brand" && (!u.brandId || !(await getSettings()).modules.brandLogin)) return null;
-  /* Office logins open everything, so online they need the phone code, unless SKIP_PHONE_CODE names them. */
-  const needsCode = portal === "admin" && online() && !skipsPhoneCode(u.email);
+  /* Office logins open everything, so online they always need the phone code. */
+  const needsCode = portal === "admin" && online();
   return {
     todo: u.mustChangePassword ? "password" : needsCode && !u.twoFactorEnabled ? "code" : null,
     hasCode: u.twoFactorEnabled,
