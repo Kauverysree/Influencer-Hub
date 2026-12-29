@@ -55,3 +55,8 @@ export function whatsappLink(phone: string, message = "") {
   return n.length < 8 ? "" : `https://wa.me/${n}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
 }
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+/** The logins from scripts/add-test-logins.ts can sign in with the short name alone, such as "brand". */
+export const fullLogin = (typed: string) => {
+  const name = typed.trim();
+  return !name || name.includes("@") ? name : `${name}@hub.test`;
+};

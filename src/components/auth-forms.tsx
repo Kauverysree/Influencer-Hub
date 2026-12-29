@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { Building2, Check, UserRound } from "lucide-react";
 import type { SampleLogin } from "@/lib/sample-logins";
+import { fullLogin } from "@/lib/format";
 import { askForPassword } from "@/actions/outside";
 import { changeMyPassword } from "@/actions/account";
 import { firstSetup } from "@/actions/setup";
@@ -27,7 +28,7 @@ async function goHome() {
 }
 /** Answers with "code" when the phone code is needed next, an error in plain words, or nothing when signed in. */
 async function signIn(email: string, password: string) {
-  const r = await post("sign-in/email", { email: email.trim(), password });
+  const r = await post("sign-in/email", { email: fullLogin(email), password });
   if (!r) return OFFLINE;
   const j = await r.json().catch(() => null);
   if (r.ok) {
@@ -334,7 +335,10 @@ export function LoginForm({ tests = [] }: { tests?: SampleLogin[] }) {
         </label>
         <input
           id="email"
-          type="email"
+          type="text"
+          inputMode="email"
+          autoCapitalize="none"
+          spellCheck={false}
           required
           autoComplete="username"
           className="input"
