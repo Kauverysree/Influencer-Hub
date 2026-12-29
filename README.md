@@ -124,5 +124,6 @@ Close the app and double-click **Back up data**. Everything is in the `data` fol
 - Where things are: `src/actions` is every button that saves, one file for each part. `src/lib` holds the rules (`money.ts`, `flow.ts`), what each side may see (`portal-data.ts`, `public-people.ts`), the form questions (`forms.ts`) and the plumbing (`cache.ts`, `redis.ts`, `limits.ts`, `logger.ts`). Every save goes through `run()` in `action.ts`, which checks the login and the permission and clears the cache.
 - The browser tests use the Chrome or Edge on your computer and their own empty data folder, so real data is never touched.
 - Online, set `APP_URL`, `AUTH_SECRET` and `SETUP_CODE` (see `.env.example`). Keep `AUTH_SECRET` safe: the phone codes are locked with it, so changing it means everyone sets up the phone code again.
+- For testing only: `SKIP_PHONE_CODE` lists office logins (emails, separated by commas) that need no phone code online. Remove it before real data goes in.
 - The web server in front must add the visitor's address to `X-Forwarded-For`. Only the last entry is trusted.
 - The changes are saved in Git. `v1.2.0` is the version with invoices, tax and bank details, and `v1.3.0` is the one before the redesign.
