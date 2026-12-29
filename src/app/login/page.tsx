@@ -12,7 +12,7 @@ export default async function Page() {
   if (!(await db.select({ id: schema.user.id }).from(schema.user).limit(1)).length) redirect("/setup");
   const me = await getMe();
   if (me) redirect(homeOf(me));
-  /* Test passwords are never shown once the app has a web address of its own. */
+  /* Test passwords are never shown once the app has a web address of its own. The super admin one is not shown at all. */
   const samples = online()
     ? []
     : await db
@@ -26,7 +26,7 @@ export default async function Page() {
       note="One sign-in for the office, influencers and brands."
       tabs={<AuthTabs now="in" kinds={joinKinds(s)} />}
     >
-      <LoginForm tests={SAMPLE_LOGINS.filter((l) => samples.some((u) => u.email === l.email))} />
+      <LoginForm tests={SAMPLE_LOGINS.filter((l) => l.who !== "Super admin" && samples.some((u) => u.email === l.email))} />
     </AuthFrame>
   );
 }

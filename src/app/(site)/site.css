@@ -19,8 +19,8 @@ html.w-locked { overflow: hidden; }
 .w-brand { font-family: var(--sans); font-weight: 560; font-stretch: 94%; letter-spacing: -0.042em; }
 .w-creator { font-family: var(--serif); font-weight: 400; font-optical-sizing: auto; letter-spacing: -0.028em; }
 .w-h1, .w-h2 { font-weight: 560; font-stretch: 94%; letter-spacing: -0.042em; text-wrap: balance; } .w-h1.w-creator, .w-h2.w-creator { font-weight: 400; letter-spacing: -0.028em; }
-.w-h1 { font-size: clamp(2.625rem, 6vw, 5.75rem); line-height: 1; } .w-h1.w-creator { font-size: clamp(2.875rem, 6.6vw, 6.375rem); line-height: 0.98; }
-.w-h2 { font-size: clamp(2rem, 4vw, 3.625rem); line-height: 1.04; } .w-h2.w-creator { font-size: clamp(2.125rem, 4.4vw, 4rem); }
+.w-h1 { font-size: calc(var(--heading-size) * clamp(2.625rem, 6vw, 5.75rem)); line-height: 1; } .w-h1.w-creator { font-size: calc(var(--heading-size) * clamp(2.875rem, 6.6vw, 6.375rem)); line-height: 0.98; }
+.w-h2 { font-size: calc(var(--heading-size) * clamp(2rem, 4vw, 3.625rem)); line-height: 1.04; } .w-h2.w-creator { font-size: calc(var(--heading-size) * clamp(2.125rem, 4.4vw, 4rem)); }
 .w-h3 { font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.15; font-weight: 560; letter-spacing: -0.025em; } .w-h3.w-creator { font-size: clamp(1.5rem, 2.25vw, 2rem); font-weight: 420; }
 .w-lead { max-width: 36rem; font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.5; color: var(--soft); }
 .w-missing { color: var(--soft); font-style: italic; } .w-dim { color: var(--soft); }
@@ -60,7 +60,7 @@ html.w-locked { overflow: hidden; }
 
 /* first screen */
 .w-hero { display: grid; gap: 2.5rem; max-width: 96rem; margin-inline: auto; padding: clamp(1.25rem, 3vw, 2.5rem) var(--gut) 0; }
-.w-hero h1 { font-size: clamp(2.75rem, 5.55vw, 5.625rem); line-height: 0.98; text-wrap: balance; } .w-hero h1 span { display: block; } .w-hero h1 .w-creator { margin-top: 0.16em; font-size: 1.07em; line-height: 0.96; }
+.w-hero h1 { font-size: calc(var(--heading-size) * clamp(2.75rem, 5.55vw, 5.625rem)); line-height: 0.98; text-wrap: balance; } .w-hero h1 span { display: block; } .w-hero h1 .w-creator { margin-top: 0.16em; font-size: 1.07em; line-height: 0.96; }
 .w-hero-words > p { margin: 1.6rem 0 1.9rem; max-width: 33rem; font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); color: var(--soft); }
 .w-hero-go { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .w-hero-photos { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.75rem; } .w-hp1 { grid-area: 1 / 1 / 3 / 8; aspect-ratio: auto; } .w-hp3 { grid-area: 1 / 8 / 2 / 13; } .w-hp4 { grid-area: 2 / 8 / 3 / 13; } .w-hp2 { grid-area: 3 / 1 / 4 / 13; }
@@ -128,7 +128,7 @@ html.w-locked { overflow: hidden; }
 
 /* why us */
 .w-why { display: grid; } .w-why > div { padding: clamp(3.5rem, 7vw, 7rem) var(--gut); } .w-why-brand { background: var(--cobalt); color: #fff; } .w-why-creator { background: var(--sand); }
-.w-why h3 { font-size: clamp(2.25rem, 4.4vw, 4rem); line-height: 1; } .w-why h3.w-creator { font-size: clamp(2.375rem, 4.8vw, 4.375rem); } .w-why ul { margin: 1.75rem 0 2.25rem; } .w-why li { padding-block: 0.9rem; border-top: 1px solid rgb(255 255 255 / 0.32); font-size: 1.125rem; } .w-why-creator li { border-color: rgb(64 15 30 / 0.22); font-family: var(--serif); font-size: 1.25rem; }
+.w-why h3 { font-size: calc(var(--heading-size) * clamp(2.25rem, 4.4vw, 4rem)); line-height: 1; } .w-why h3.w-creator { font-size: calc(var(--heading-size) * clamp(2.375rem, 4.8vw, 4.375rem)); } .w-why ul { margin: 1.75rem 0 2.25rem; } .w-why li { padding-block: 0.9rem; border-top: 1px solid rgb(255 255 255 / 0.32); font-size: 1.125rem; } .w-why-creator li { border-color: rgb(64 15 30 / 0.22); font-family: var(--serif); font-size: 1.25rem; }
 .w-why-brand .w-btn { background: #fff; border-color: #fff; color: var(--ink); } .w-why-brand .w-btn:hover { background: var(--sky); border-color: var(--sky); } .w-why-creator .w-btn { background: var(--ink); border-color: var(--ink); color: #fff; } .w-why-creator .w-btn:hover { background: #6b263b; }
 @media (min-width: 900px) { .w-why { grid-template-columns: 1fr 1fr; } .w-why > div > div { max-width: 40rem; } .w-why-brand > div { margin-left: auto; width: 100%; } }
 
@@ -151,7 +151,7 @@ html.w-locked { overflow: hidden; }
 /* for brands */
 .w-bhero > .w-wrap { display: grid; gap: 1.75rem 4rem; padding-block: clamp(2rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.5rem); } .w-bhero .w-btn { margin-top: 1.6rem; } @media (min-width: 1000px) { .w-bhero > .w-wrap { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: end; } } @media (max-width: 699px) { .w-bhero .w-shot { aspect-ratio: 4 / 3; } }
 .w-catlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); column-gap: var(--gap); } .w-catlist a { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 0.95rem; border-top: 1px solid var(--line); font-size: 1.375rem; font-weight: 520; letter-spacing: -0.03em; transition: padding-left 0.45s var(--ease), color 0.35s; } .w-catlist a:hover { padding-left: 0.6rem; color: var(--cobalt); } .w-catlist small { font-size: 0.9375rem; font-weight: 440; letter-spacing: 0; color: var(--soft); }
-.w-kinds > div { display: grid; gap: 0.4rem 3rem; padding-block: 1.6rem; border-top: 1px solid rgb(255 255 255 / 0.26); } .w-kinds dt { font-size: clamp(1.875rem, 4.2vw, 3.75rem); line-height: 1.02; } .w-kinds dd { max-width: 27rem; color: #eac6d1; font-size: 1.0625rem; } @media (min-width: 900px) { .w-kinds > div { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: end; } }
+.w-kinds > div { display: grid; gap: 0.4rem 3rem; padding-block: 1.6rem; border-top: 1px solid rgb(255 255 255 / 0.26); } .w-kinds dt { font-size: calc(var(--heading-size) * clamp(1.875rem, 4.2vw, 3.75rem)); line-height: 1.02; } .w-kinds dd { max-width: 27rem; color: #eac6d1; font-size: 1.0625rem; } @media (min-width: 900px) { .w-kinds > div { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: end; } }
 .w-list > div { padding-block: 1.1rem; border-top: 1px solid var(--line); } .w-list dt { font-size: 1.25rem; font-weight: 560; letter-spacing: -0.025em; } .w-list dd { margin-top: 0.2rem; max-width: 34rem; color: var(--soft); }
 
 /* for influencers */

@@ -20,7 +20,7 @@ Keep the black window open while you use the app. Close it to stop.
 | Influencer | influencer@example.com | Influencer@2026 |
 | Brand | brand@example.com | Brand@2026 |
 
-The sign-in page also lists them, with a "Use" button, while the app runs on your own computer.
+The sign-in page also lists the admin, influencer and brand logins, with a "Use" button, while the app runs on your own computer. The super admin login is not listed there: type it by hand.
 
 **These passwords are written here, so anyone could know them.** Before real use: **Setup > Settings > Sample data > Remove sample data**. Your own super admin login stays.
 

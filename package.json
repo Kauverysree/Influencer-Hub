@@ -1,6 +1,6 @@
 {
   "name": "influencer-hub",
-  "version": "3.3.1",
+  "version": "3.3.3",
   "private": true,
   "engines": {
     "node": ">=20.9"

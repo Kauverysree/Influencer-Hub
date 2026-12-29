@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter/opsz.css";
 
+/* One number for every large heading, on the website and in the logins. 1 is the size of version 3.3.1. */
+:root {
+  --heading-size: 0.85;
+}
+
 /* One family, one accent colour, cool neutral surfaces. Every size, colour and corner is decided here. */
 @theme inline {
   --font-sans: "Inter Variable", system-ui, sans-serif;
